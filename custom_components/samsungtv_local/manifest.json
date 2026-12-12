@@ -12,7 +12,7 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/PoPcornKRISs/samsungtv_local/issues",
   "loggers": ["samsungtvws"],
-  "requirements": ["samsungtvws[async]==3.0.7"],
+  "requirements": ["samsungtvws[async]>=3.0.7"],
   "ssdp": [
     {"st": "urn:samsung.com:device:RemoteControlReceiver:1"}
   ],

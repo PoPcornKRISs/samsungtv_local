@@ -1,0 +1,54 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Skriv inn IP-adressen til Samsung-TV-en. TV-en må være på og på samme nettverk som Home Assistant.",
+        "data": {"host": "Vert"},
+        "data_description": {"host": "IP-adresse eller vertsnavn til TV-en, f.eks. 192.168.1.50."}
+      },
+      "confirm": {
+        "description": "Vil du sette opp {name} ({host})?"
+      },
+      "pair": {
+        "title": "Tillat Home Assistant på TV-en",
+        "description": "Sørg for at {name} er på. Velg Send, og velg deretter **Tillat** i meldingen på TV-en innen 30 sekunder."
+      },
+      "reconfigure": {
+        "description": "Skriv inn den nye IP-adressen til TV-en.",
+        "data": {"host": "Vert"},
+        "data_description": {"host": "IP-adresse eller vertsnavn til TV-en."}
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke koble til TV-en. Sjekk at den er på og på samme nettverk.",
+      "auth_denied": "TV-en tillot ikke tilkoblingen. Prøv igjen og velg Tillat på TV-en."
+    },
+    "abort": {
+      "already_configured": "Denne TV-en er allerede satt opp.",
+      "not_supported": "Enheten er ikke en støttet Samsung-TV (Tizen, 2016 eller nyere).",
+      "reauth_successful": "TV-en ble paret på nytt.",
+      "reconfigure_successful": "TV-en ble oppdatert.",
+      "wrong_device": "Adressen tilhører en annen TV."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Apper",
+        "data": {"apps": "Apper i kildelisten", "custom_apps": "Egne apper"},
+        "data_description": {
+          "apps": "Kjente apper som vises i kildelisten.",
+          "custom_apps": "Én app per linje som Navn: app-id, f.eks. Min app: 3201234567890."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {"message": "TV-en avviste tilkoblingen. Par den på nytt fra integrasjonssiden."},
+    "cannot_connect": {"message": "Kunne ikke sende kommandoen til TV-en: {error}"},
+    "unknown_source": {"message": "Ukjent kilde: {source}"},
+    "invalid_channel": {"message": "Kanalen må være et tall, fikk {channel}"},
+    "unsupported_media_type": {"message": "Medietypen støttes ikke: {media_type}. Bruk app, url eller channel."}
+  }
+}

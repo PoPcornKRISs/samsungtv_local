@@ -1,0 +1,54 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Enter the IP address of your Samsung TV. The TV must be on and on the same network as Home Assistant.",
+        "data": {"host": "Host"},
+        "data_description": {"host": "IP address or hostname of the TV, e.g. 192.168.1.50."}
+      },
+      "confirm": {
+        "description": "Do you want to set up {name} ({host})?"
+      },
+      "pair": {
+        "title": "Allow Home Assistant on the TV",
+        "description": "Make sure {name} is on. Select Submit, then choose **Allow** in the prompt on the TV within 30 seconds."
+      },
+      "reconfigure": {
+        "description": "Enter the new IP address of the TV.",
+        "data": {"host": "Host"},
+        "data_description": {"host": "IP address or hostname of the TV."}
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the TV. Check that it is on and on the same network.",
+      "auth_denied": "The TV did not allow the connection. Try again and choose Allow on the TV."
+    },
+    "abort": {
+      "already_configured": "This TV is already configured.",
+      "not_supported": "This device is not a supported Samsung TV (Tizen, 2016 or newer).",
+      "reauth_successful": "The TV was paired again.",
+      "reconfigure_successful": "The TV was updated.",
+      "wrong_device": "The address belongs to a different TV."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Apps",
+        "data": {"apps": "Apps in the source list", "custom_apps": "Custom apps"},
+        "data_description": {
+          "apps": "Well known apps shown in the source list.",
+          "custom_apps": "One app per line as Name: app id, e.g. My app: 3201234567890."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {"message": "The TV rejected the connection. Pair it again from the integration page."},
+    "cannot_connect": {"message": "Could not send the command to the TV: {error}"},
+    "unknown_source": {"message": "Unknown source: {source}"},
+    "invalid_channel": {"message": "Channel must be a number, got {channel}"},
+    "unsupported_media_type": {"message": "Unsupported media type: {media_type}. Use app, url or channel."}
+  }
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 from collections.abc import Mapping
 from typing import Any
 from urllib.parse import urlparse
@@ -39,6 +40,9 @@ from .coordinator import SamsungTVConfigEntry
 
 
 def _clean_name(name: str) -> str:
+    # Some TVs return the name HTML-encoded twice, e.g. "Kristoffer&amp;apos;s".
+    for _ in range(2):
+        name = html.unescape(name)
     return name.removeprefix("[TV]").strip() or "Samsung TV"
 
 

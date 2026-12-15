@@ -213,3 +213,11 @@ async def test_options(hass: HomeAssistant, mock_entry) -> None:
         CONF_APPS: ["Spotify"],
         CONF_CUSTOM_APPS: "Min app: 123",
     }
+
+
+def test_clean_name() -> None:
+    """HTML-encoded names from the TV are decoded."""
+    from custom_components.samsungtv_local.config_flow import _clean_name
+
+    assert _clean_name("[TV] Kristoffer&amp;apos;s Beauty") == "Kristoffer's Beauty"
+    assert _clean_name("") == "Samsung TV"

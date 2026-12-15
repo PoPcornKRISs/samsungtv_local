@@ -273,3 +273,17 @@ async def test_diagnostics(hass: HomeAssistant, setup, mock_entry) -> None:
     assert diag["entry"]["data"]["token"] == "**REDACTED**"
     assert diag["entry"]["data"]["mac"] == "**REDACTED**"
     assert diag["state"]["is_on"] is True
+
+
+async def test_single_missed_poll_keeps_on(hass: HomeAssistant, setup, freezer) -> None:
+    """One missed REST answer keeps the TV on; two report it off."""
+    from datetime import timedelta
+
+    from pytest_homeassistant_custom_component.common import async_fire_time_changed
+
+    setup.async_device_info.return_value = None
+    for expected in ("on", "off"):
+        freezer.tick(timedelta(seconds=11))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done()
+        assert hass.states.get(MP).state == expected

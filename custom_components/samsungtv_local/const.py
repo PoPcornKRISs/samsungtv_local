@@ -21,6 +21,10 @@ TIMEOUT_PAIRING = 30
 SCAN_INTERVAL = timedelta(seconds=10)
 # The REST API keeps answering for a while after the TV is switched off.
 POWER_OFF_GRACE = timedelta(seconds=20)
+# Consecutive unanswered polls before an on TV is reported off.
+MAX_MISSES = 2
+# Failed UPnP probes before volume level is treated as unsupported.
+UPNP_MAX_FAILURES = 3
 
 FRAME_POWER_HOLD_SECONDS = 3.0
 

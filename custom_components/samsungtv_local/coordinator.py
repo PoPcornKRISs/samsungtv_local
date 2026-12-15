@@ -21,6 +21,7 @@ from .const import (
     DOMAIN,
     KNOWN_APPS,
     LOGGER,
+    MAX_MISSES,
     POWER_OFF_GRACE,
     SCAN_INTERVAL,
 )
@@ -72,6 +73,7 @@ class SamsungTVCoordinator(DataUpdateCoordinator[SamsungTVState]):
         self.device_info: dict[str, Any] = {}
         self._off_until = dt_util.utcnow()
         self._requested_app_list = False
+        self._misses = 0
         client.on_token_changed = self._token_changed
         client.on_apps_changed = lambda _apps: self.async_update_listeners()
 
@@ -119,8 +121,13 @@ class SamsungTVCoordinator(DataUpdateCoordinator[SamsungTVState]):
 
         info = await self.client.async_device_info()
         if info is None:
+            self._misses += 1
+            if self.data is not None and self.data.is_on and self._misses < MAX_MISSES:
+                # The TV sometimes skips a REST answer while on; wait for a second miss.
+                return self.data
             await self.client.async_close()
             return SamsungTVState()
+        self._misses = 0
 
         device = info.get("device", {})
         self.device_info = device

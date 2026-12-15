@@ -41,6 +41,7 @@ from .const import (
     TIMEOUT_PAIRING,
     TIMEOUT_REST,
     TIMEOUT_WS,
+    UPNP_MAX_FAILURES,
     UPNP_PORT,
     WS_PORT,
 )
@@ -153,6 +154,7 @@ class SamsungTVClient:
         self._lock = asyncio.Lock()
         self.installed_apps: dict[str, str] = {}
         self.upnp_supported: bool | None = None
+        self._upnp_failures = 0
         self.on_token_changed: Callable[[str], None] | None = None
         self.on_apps_changed: Callable[[dict[str, str]], None] | None = None
 
@@ -339,8 +341,10 @@ class SamsungTVClient:
             muted = _xml_value(mute, "CurrentMute") == "1"
         except (SamsungTVConnectionError, ValueError) as err:
             if self.upnp_supported is None:
-                LOGGER.debug("UPnP volume not available on %s: %r", self.host, err)
-                self.upnp_supported = False
+                self._upnp_failures += 1
+                if self._upnp_failures >= UPNP_MAX_FAILURES:
+                    LOGGER.debug("UPnP volume not available on %s: %r", self.host, err)
+                    self.upnp_supported = False
             return None
         self.upnp_supported = True
         return max(0, min(level, 100)) / 100, muted

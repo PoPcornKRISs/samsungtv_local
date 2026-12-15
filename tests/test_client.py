@@ -88,7 +88,8 @@ async def test_upnp_volume(hass: HomeAssistant, aioclient_mock) -> None:
 async def test_upnp_missing(hass: HomeAssistant, aioclient_mock) -> None:
     client = SamsungTVClient(async_get_clientsession(hass), HOST, None)
     aioclient_mock.post(UPNP_URL, status=500, text="")
-    assert await client.async_get_volume() is None
+    for _ in range(3):
+        assert await client.async_get_volume() is None
     assert client.upnp_supported is False
     calls = aioclient_mock.call_count
     assert await client.async_get_volume() is None
